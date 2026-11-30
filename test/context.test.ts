@@ -5,7 +5,10 @@ import { stubPanel } from './helpers'
 
 const ROUTE = '__copilot__/context'
 
-function contextResponse(licenseStatus: 'active' | 'inactive', assets?: { filename: string, url: string }[]) {
+function contextResponse(
+  licenseStatus: 'active' | 'inactive',
+  assets?: { filename: string; url: string }[],
+) {
   return { licenseStatus, licenseDialog: 'johannschopplich-kirby-copilot/activate', assets }
 }
 
@@ -15,7 +18,8 @@ describe('createPluginContext', () => {
     vi.stubGlobal('panel', { plugins: {} })
     const usePluginContext = createPluginContext({ route: ROUTE, pluginId: 'copilot' })
     const panel = stubPanel()
-    const { promise: firstResponse, resolve } = Promise.withResolvers<ReturnType<typeof contextResponse>>()
+    const { promise: firstResponse, resolve } =
+      Promise.withResolvers<ReturnType<typeof contextResponse>>()
     panel.api.get
       .mockReturnValueOnce(firstResponse)
       .mockResolvedValueOnce(contextResponse('active'))
@@ -30,9 +34,9 @@ describe('createPluginContext', () => {
 
   it('registers the assets of the response', async () => {
     const panel = stubPanel()
-    panel.api.get.mockResolvedValue(contextResponse('active', [
-      { filename: 'pdf.js', url: '/media/pdf.js' },
-    ]))
+    panel.api.get.mockResolvedValue(
+      contextResponse('active', [{ filename: 'pdf.js', url: '/media/pdf.js' }]),
+    )
 
     await createPluginContext({ route: ROUTE, pluginId: 'copilot' })()
 

@@ -1,4 +1,5 @@
-export const INTEGRITY_ERROR = 'The activation buttons appear to be hidden. Please purchase a license.'
+export const INTEGRITY_ERROR =
+  'The activation buttons appear to be hidden. Please purchase a license.'
 
 /** English fallbacks for the strings the licensing backend registers. */
 export const BACKEND_MESSAGES = {

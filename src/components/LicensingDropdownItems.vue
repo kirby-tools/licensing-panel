@@ -15,11 +15,7 @@ const { backendT } = useLicense()
 <template>
   <div v-if="licenseStatus !== 'active'">
     <!-- Mirrors the System view: an invalid key gets re-entered, an incompatible one upgraded -->
-    <k-dropdown-item
-      v-if="licenseStatus === 'invalid'"
-      icon="alert"
-      :dialog="dialog"
-    >
+    <k-dropdown-item v-if="licenseStatus === 'invalid'" icon="alert" :dialog="dialog">
       {{ backendT('status.invalid') }}
     </k-dropdown-item>
     <k-dropdown-item
@@ -38,10 +34,7 @@ const { backendT } = useLicense()
       >
         {{ licenseStatus === 'upgradeable' ? backendT('button.upgrade') : backendT('button.buy') }}
       </k-dropdown-item>
-      <k-dropdown-item
-        icon="key"
-        :dialog="dialog"
-      >
+      <k-dropdown-item icon="key" :dialog="dialog">
         {{ backendT('button.activate') }}
       </k-dropdown-item>
     </template>

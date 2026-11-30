@@ -8,7 +8,10 @@ const LICENSE_DIALOG = 'johannschopplich-kirby-seo-audit/activate'
 describe('useLicenseStatus', () => {
   it('reads licenseStatus and licenseDialog from the context', async () => {
     stubPanel()
-    const context = Promise.resolve<PluginContext>({ licenseStatus: 'inactive', licenseDialog: LICENSE_DIALOG })
+    const context = Promise.resolve<PluginContext>({
+      licenseStatus: 'inactive',
+      licenseDialog: LICENSE_DIALOG,
+    })
     const { licenseStatus, licenseDialog } = useLicenseStatus({
       pluginId: 'seo-audit',
       resolveContext: () => context,

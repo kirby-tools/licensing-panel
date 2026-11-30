@@ -8,7 +8,10 @@ export interface PluginContext {
   assets?: PluginAsset[]
 }
 
-export function createPluginContext<T extends PluginContext>({ route, pluginId }: {
+export function createPluginContext<T extends PluginContext>({
+  route,
+  pluginId,
+}: {
   route: string
   pluginId: string
 }): () => Promise<T> {
@@ -27,8 +30,7 @@ export function createPluginContext<T extends PluginContext>({ route, pluginId }
     // Silent, so the request doesn't show the Panel's loading indicator.
     const context = await panel.api.get<T>(route, undefined, { silent: true })
 
-    if (context.assets)
-      registerPluginAssets(context.assets)
+    if (context.assets) registerPluginAssets(context.assets)
 
     return context
   })

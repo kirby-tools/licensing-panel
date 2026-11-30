@@ -7,12 +7,14 @@ import { BACKEND_MESSAGES, INTEGRITY_ERROR } from './constants'
 export function useLicense() {
   const panel = usePanel()
 
-  const assertActivationIntegrity = ({ component, licenseStatus }: {
+  const assertActivationIntegrity = ({
+    component,
+    licenseStatus,
+  }: {
     component: MaybeRef<ComponentPublicInstance | null | undefined>
     licenseStatus: MaybeRef<LicenseStatus>
   }) => {
-    if (unref(licenseStatus) === 'active')
-      return
+    if (unref(licenseStatus) === 'active') return
 
     const element = unref(component)?.$el as HTMLElement | undefined
 
@@ -23,10 +25,10 @@ export function useLicense() {
 
     const style = window.getComputedStyle(element)
     if (
-      style.display === 'none'
-      || style.visibility === 'hidden'
-      || style.opacity === '0'
-      || style.clipPath === 'inset(100%)'
+      style.display === 'none' ||
+      style.visibility === 'hidden' ||
+      style.opacity === '0' ||
+      style.clipPath === 'inset(100%)'
     ) {
       panel.notification.error(INTEGRITY_ERROR)
       return

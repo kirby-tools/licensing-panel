@@ -3,7 +3,10 @@ import type { LicenseStatus } from './types'
 import { usePanelEvent } from 'kirbyuse'
 import { ref } from 'vue'
 
-export function useLicenseStatus({ pluginId, resolveContext }: {
+export function useLicenseStatus({
+  pluginId,
+  resolveContext,
+}: {
   pluginId: string
   resolveContext: () => Promise<PluginContext>
 }) {

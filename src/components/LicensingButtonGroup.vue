@@ -24,11 +24,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <k-button-group
-    v-if="licenseStatus !== 'active'"
-    ref="licenseButtonGroup"
-    layout="collapsed"
-  >
+  <k-button-group v-if="licenseStatus !== 'active'" ref="licenseButtonGroup" layout="collapsed">
     <!-- Mirrors the System view: an invalid key gets re-entered, an incompatible one upgraded -->
     <k-button
       v-if="licenseStatus === 'invalid'"
@@ -57,7 +53,9 @@ onMounted(() => {
         size="xs"
         :link="licenseStatus === 'upgradeable' ? 'https://hub.kirby.tools' : pricingUrl"
         target="_blank"
-        :text="licenseStatus === 'upgradeable' ? backendT('button.upgrade') : backendT('button.buy')"
+        :text="
+          licenseStatus === 'upgradeable' ? backendT('button.upgrade') : backendT('button.buy')
+        "
       />
       <k-button
         theme="love"

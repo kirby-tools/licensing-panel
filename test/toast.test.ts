@@ -24,25 +24,25 @@ describe('showLicenseToastOnce', () => {
     vi.stubGlobal('location', new URL('https://example.com/panel'))
   })
 
-  it.each(['inactive', 'invalid'] as const)('shows the toast for an %s license once the threshold is reached, and never again', async (licenseStatus) => {
-    await toastAfterTwoCalls(licenseStatus)
-    expect(panel.notification.info).not.toHaveBeenCalled()
+  it.each(['inactive', 'invalid'] as const)(
+    'shows the toast for an %s license once the threshold is reached, and never again',
+    async (licenseStatus) => {
+      await toastAfterTwoCalls(licenseStatus)
+      expect(panel.notification.info).not.toHaveBeenCalled()
 
-    await toastAfterTwoCalls(licenseStatus)
-    expect(panel.notification.info).toHaveBeenCalledTimes(1)
+      await toastAfterTwoCalls(licenseStatus)
+      expect(panel.notification.info).toHaveBeenCalledTimes(1)
 
-    // Runs to twice the threshold, so a counter that restarts after the toast would show it again.
-    await toastAfterTwoCalls(licenseStatus)
-    await toastAfterTwoCalls(licenseStatus)
-    expect(panel.notification.info).toHaveBeenCalledTimes(1)
-  })
+      // Runs to twice the threshold, so a counter that restarts after the toast would show it again.
+      await toastAfterTwoCalls(licenseStatus)
+      await toastAfterTwoCalls(licenseStatus)
+      expect(panel.notification.info).toHaveBeenCalledTimes(1)
+    },
+  )
 
   it('shows one toast for concurrent calls at the threshold', async () => {
     await toastAfterTwoCalls('inactive')
-    await Promise.all([
-      toastAfterTwoCalls('inactive'),
-      toastAfterTwoCalls('inactive'),
-    ])
+    await Promise.all([toastAfterTwoCalls('inactive'), toastAfterTwoCalls('inactive')])
 
     expect(panel.notification.info).toHaveBeenCalledTimes(1)
   })

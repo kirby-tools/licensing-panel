@@ -16,7 +16,7 @@ export function stubPanel() {
         listeners.set(event, (listeners.get(event) ?? new Set()).add(listener))
       },
       emit: (event: string, ...args: unknown[]) => {
-        listeners.get(event)?.forEach(listener => listener(...args))
+        listeners.get(event)?.forEach((listener) => listener(...args))
       },
     },
     notification: {
@@ -34,7 +34,10 @@ export function stubPanel() {
 // attributes, so a test can query them.
 function stub(tag: string): Component {
   return defineComponent({
-    setup: (_, { slots }) => () => h(tag, slots.default?.()),
+    setup:
+      (_, { slots }) =>
+      () =>
+        h(tag, slots.default?.()),
   })
 }
 

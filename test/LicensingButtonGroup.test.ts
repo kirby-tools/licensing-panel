@@ -8,7 +8,11 @@ const DIALOG = 'johannschopplich-kirby-copilot/activate'
 it('follows a license status that changes after mount', async () => {
   stubPanel()
   const wrapper = mount(LicensingButtonGroup, {
-    props: { dialog: DIALOG, licenseStatus: 'inactive', pricingUrl: 'https://kirby.tools/copilot/buy' },
+    props: {
+      dialog: DIALOG,
+      licenseStatus: 'inactive',
+      pricingUrl: 'https://kirby.tools/copilot/buy',
+    },
     global: { components: kirbyComponents },
   })
   expect(wrapper.find('[icon="key"]').attributes('dialog')).toBe(DIALOG)

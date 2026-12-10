@@ -37,8 +37,6 @@ defineProps(licenseProps)
 </template>
 ```
 
-`variant` is the `variant` of each `k-button`. Without it, the buttons take the color of their theme and no background.
-
 After a successful activation, the backend dialog reloads the current view, which hands a field or view its new status.
 
 ### Plugin Context

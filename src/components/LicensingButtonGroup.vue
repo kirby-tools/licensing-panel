@@ -9,6 +9,7 @@ const props = defineProps<{
   dialog: string
   licenseStatus: LicenseStatus
   pricingUrl: string
+  variant?: 'filled' | 'dimmed'
 }>()
 
 const { assertActivationIntegrity, backendT } = useLicense()
@@ -29,7 +30,7 @@ onMounted(() => {
     <k-button
       v-if="licenseStatus === 'invalid'"
       theme="negative"
-      variant="filled"
+      :variant="variant"
       size="xs"
       icon="alert"
       :dialog="dialog"
@@ -38,7 +39,7 @@ onMounted(() => {
     <k-button
       v-else-if="licenseStatus === 'incompatible'"
       theme="negative"
-      variant="filled"
+      :variant="variant"
       size="xs"
       icon="alert"
       link="https://hub.kirby.tools"
@@ -49,7 +50,7 @@ onMounted(() => {
     <template v-else>
       <k-button
         theme="love"
-        variant="filled"
+        :variant="variant"
         size="xs"
         :link="licenseStatus === 'upgradeable' ? 'https://hub.kirby.tools' : pricingUrl"
         target="_blank"
@@ -59,7 +60,7 @@ onMounted(() => {
       />
       <k-button
         theme="love"
-        variant="filled"
+        :variant="variant"
         size="xs"
         icon="key"
         :dialog="dialog"

@@ -32,9 +32,12 @@ defineProps(licenseProps)
     :dialog="licenseDialog"
     :license-status="licenseStatus"
     pricing-url="https://kirby.tools/copilot/buy"
+    variant="filled"
   />
 </template>
 ```
+
+`variant` is the `variant` of each `k-button`. Without it, the buttons take the color of their theme and no background.
 
 After a successful activation, the backend dialog reloads the current view, which hands a field or view its new status.
 
